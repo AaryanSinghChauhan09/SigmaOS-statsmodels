@@ -88,4 +88,47 @@ mod tests {
         // Act / Assert
         assert!(matches!(mgr.get_model("x"), Err(StatsmodelsError::ModelNotFound(_))));
     }
+
+    #[test]
+    fn test_model_state_and_fit_values_aaa() {
+        // Arrange
+        let mut m = StatsModel::new("m1", "y ~ x1 + x2", ModelFamily::OLS).unwrap();
+        // Act
+        m.fit(0.8, 0.01);
+        // Assert
+        assert_eq!(m.state, ModelState::Fitted);
+        assert_eq!(m.rsquared, Some(0.8));
+        assert_eq!(m.pvalue, Some(0.01));
+    }
+
+    #[test]
+    fn test_is_significant_none_before_fit_aaa() {
+        // Arrange / Act
+        let m = StatsModel::new("m2", "y ~ x", ModelFamily::Probit).unwrap();
+        // Assert
+        assert_eq!(m.is_significant(0.05), None);
+    }
+
+    #[test]
+    fn test_significant_models_filters_correctly_aaa() {
+        // Arrange
+        let mut mgr = StatsmodelsManager::new();
+        let mut sig = StatsModel::new("sig", "y ~ x", ModelFamily::OLS).unwrap();
+        sig.fit(0.9, 0.001);
+        let mut nonsig = StatsModel::new("nonsig", "y ~ z", ModelFamily::Logit).unwrap();
+        nonsig.fit(0.5, 0.5);
+        mgr.add_model(sig);
+        mgr.add_model(nonsig);
+        // Act / Assert
+        assert_eq!(mgr.significant_models(0.05).len(), 1);
+        assert_eq!(mgr.significant_models(0.05)[0].name, "sig");
+    }
+
+    #[test]
+    fn test_model_family_values_aaa() {
+        // Arrange / Assert
+        assert_eq!(ModelFamily::ARIMA, ModelFamily::ARIMA);
+        assert_ne!(ModelFamily::OLS, ModelFamily::VAR);
+    }
+
 }
