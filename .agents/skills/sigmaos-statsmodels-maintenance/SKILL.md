@@ -1,6 +1,6 @@
 ---
 name: sigmaos-statsmodels-maintenance
-description: Maintain SigmaOS-statsmodels (system): Statsmodels statistical model management for SigmaOS
+description: "Maintain SigmaOS-statsmodels (system): Statsmodels statistical model management for SigmaOS"
 ---
 
 # SigmaOS-statsmodels Maintenance & Parity Skill
