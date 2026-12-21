@@ -3,3 +3,6 @@ name = "SigmaOS-statsmodels"
 version = "0.1.0"
 category = "ml-dl"
 description = "Statsmodels statistical model management for SigmaOS"
+
+[maturity]
+status = "implemented"
