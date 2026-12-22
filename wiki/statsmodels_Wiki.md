@@ -6,7 +6,7 @@ Statsmodels statistical model management for SigmaOS
 
 SigmaOS-statsmodels is a SigmaOS component. **Category:** ml-dl
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-statsmodels`
 
 **Depends on:** (none)
 
