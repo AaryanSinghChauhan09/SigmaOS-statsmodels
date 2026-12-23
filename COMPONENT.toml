@@ -3,6 +3,7 @@ name = "SigmaOS-statsmodels"
 version = "0.1.0"
 category = "ml-dl"
 description = "Statsmodels statistical model management for SigmaOS"
+license = "GPL-3.0-or-later"
 
 [contract]
 provides = ["sigmaos-statsmodels"]
