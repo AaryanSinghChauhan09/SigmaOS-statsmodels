@@ -1,9 +1,9 @@
 # SigmaOS-statsmodels
 
 - **Description:** Statsmodels statistical model management for SigmaOS
-- **Language:** Rust · **Maturity:** implemented
+- **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~273 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `sigmaos-statsmodels`
 
 ## CLI
