@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-statsmodels"
 version = "0.1.0"
-category = "ml-dl"
+category = "Data Engineering"
 description = "Statsmodels statistical model management for SigmaOS"
 language = "rust"
 license = "GPL-3.0-or-later"
